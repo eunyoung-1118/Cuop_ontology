@@ -1,0 +1,24 @@
+@prefix ex:   <http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ObjectProperty 선언
+ex:hasSkill a owl:ObjectProperty .
+
+# DataProperty 선언
+ex:Talent.name a owl:DatatypeProperty .
+ex:Talent.age a owl:DatatypeProperty .
+
+########################################
+# Talent (인재)
+########################################
+
+ex:Talent_resume1
+  rdf:type ex:Talent ;
+  rdfs:label "홍길동" ;
+  ex:Talent.name "홍길동" ;
+  ex:Talent.age "27"^^xsd:integer ;
+  ex:hasSkill ex:Skill_Python ;
+  ex:hasSkill ex:Skill_SQL ;
+  ex:hasSkill ex:Skill_Collaboration .

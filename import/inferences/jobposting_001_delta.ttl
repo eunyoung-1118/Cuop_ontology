@@ -1,0 +1,17 @@
+@prefix ex: <http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+ex:Company_A ex:posts ex:JobPosting1 .
+
+ex:requiresSkill owl:propertyChainAxiom ( ex:belongsToJobFamily ex:needsSkill ) .
+
+ex:JobPosting1 ex:requiresSkill ex:Skill_Collaboration,
+        ex:Skill_Communication,
+        ex:Skill_ConflictResolution,
+        ex:Skill_Multitasking,
+        ex:Skill_Python .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:Company ex:JobFamily ex:JobPosting ex:Skill ex:Talent ) .
+

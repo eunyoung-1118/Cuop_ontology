@@ -1,0 +1,143 @@
+@prefix ex:   <http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+########################################
+# DatatypeProperty 선언
+########################################
+ex:JobFamily.name a owl:DatatypeProperty .
+ex:Skill.name a owl:DatatypeProperty .
+ex:Company.name a owl:DatatypeProperty .
+
+########################################
+# ObjectProperty 선언
+########################################
+ex:needsSkill a owl:ObjectProperty .
+
+########################################
+# JobFamily (직군)
+########################################
+ex:JobFamily_Developer
+  rdf:type ex:JobFamily ;
+  rdfs:label "개발자" ;
+  ex:JobFamily.name "개발자" .
+
+ex:JobFamily_Marketing
+  rdf:type ex:JobFamily ;
+  rdfs:label "마케팅" ;
+  ex:JobFamily.name "마케팅" .
+
+ex:JobFamily_PlanningPM
+  rdf:type ex:JobFamily ;
+  rdfs:label "기획/PM" ;
+  ex:JobFamily.name "기획/PM" .
+
+  ex:JobFamily_Design
+  rdf:type ex:JobFamily ;
+  rdfs:label "디자인" ;
+  ex:JobFamily.name "디자인" .
+
+ex:JobFamily_HR
+  rdf:type ex:JobFamily ;
+  rdfs:label "인사" ;
+  ex:JobFamily.name "인사" .
+
+########################################
+# Skill (스킬)
+########################################
+ex:Skill_Python
+  rdf:type ex:Skill ;
+  rdfs:label "Python" ;
+  ex:Skill.name "Python" .
+
+ex:Skill_SQL
+  rdf:type ex:Skill ;
+  rdfs:label "SQL" ;
+  ex:Skill.name "SQL" .
+
+ex:Skill_Leadership
+  rdf:type ex:Skill ;
+  rdfs:label "리더십" ;
+  ex:Skill.name "리더십" .
+
+ex:Skill_Multitasking
+  rdf:type ex:Skill ;
+  rdfs:label "멀티태스킹" ;
+  ex:Skill.name "멀티태스킹" .
+
+ex:Skill_ConflictResolution
+  rdf:type ex:Skill ;
+  rdfs:label "갈등조정" ;
+  ex:Skill.name "갈등조정" .
+
+ex:Skill_Collaboration
+  rdf:type ex:Skill ;
+  rdfs:label "협업" ;
+  ex:Skill.name "협업" .
+
+ex:Skill_Communication
+  rdf:type ex:Skill ;
+  rdfs:label "커뮤니케이션" ;
+  ex:Skill.name "커뮤니케이션" .
+
+ex:Skill_PromptEngineering
+  rdf:type ex:Skill ;
+  rdfs:label "프롬프트 엔지니어링" ;
+  ex:Skill.name "프롬프트 엔지니어링" .
+
+
+########################################
+# Company (기업)
+########################################
+ex:Company_A
+  rdf:type ex:Company ;
+  rdfs:label "A" ;
+  ex:Company.name "A" .
+
+ex:Company_B
+  rdf:type ex:Company ;
+  rdfs:label "B" ;
+  ex:Company.name "B" .
+
+ex:Company_C
+  rdf:type ex:Company ;
+  rdfs:label "C" ;
+  ex:Company.name "C" .
+
+
+########################################
+# JobFamily -> needsSkill -> Skill
+########################################
+# 개발자
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Python .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Collaboration .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Communication .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Multitasking .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_ConflictResolution .
+
+# 마케팅
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_Communication .
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_Collaboration .
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_Multitasking .
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_Leadership .
+
+# 기획/PM
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Communication .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Collaboration .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Leadership .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_ConflictResolution .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Multitasking .
+
+# 디자인
+ex:JobFamily_Design ex:needsSkill ex:Skill_Communication .
+ex:JobFamily_Design ex:needsSkill ex:Skill_Collaboration .
+ex:JobFamily_Design ex:needsSkill ex:Skill_Multitasking .
+ex:JobFamily_Design ex:needsSkill ex:Skill_ConflictResolution .
+
+# 인사
+ex:JobFamily_HR ex:needsSkill ex:Skill_Communication .
+ex:JobFamily_HR ex:needsSkill ex:Skill_Collaboration .
+ex:JobFamily_HR ex:needsSkill ex:Skill_Leadership .
+ex:JobFamily_HR ex:needsSkill ex:Skill_ConflictResolution .
+ex:JobFamily_HR ex:needsSkill ex:Skill_Multitasking .
