@@ -30,6 +30,19 @@
     
 
 
+    <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#hasCompetency -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#hasCompetency">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Talent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#hasSkill"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#indicatesCompetency"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#hasSkill -->
 
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#hasSkill">
@@ -44,6 +57,15 @@
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#hasWorkLocation">
         <rdfs:domain rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#JobPosting"/>
         <rdfs:range rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#WorkLocation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#indicatesCompetency -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#indicatesCompetency">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Skill"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency"/>
     </owl:ObjectProperty>
     
 
@@ -85,6 +107,19 @@
     
 
 
+    <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#requiresCompetency -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#requiresCompetency">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#JobPosting"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#requiresSkill"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#indicatesCompetency"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
     <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#requiresSkill -->
 
     <owl:ObjectProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#requiresSkill">
@@ -113,6 +148,15 @@
 
     <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Company.name">
         <rdfs:domain rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Company"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency.name -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency.name">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
     </owl:DatatypeProperty>
     
@@ -195,6 +239,12 @@
     <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Company -->
 
     <owl:Class rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Company"/>
+    
+
+
+    <!-- http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/d168i/ontologies/2026/0/Sample#Competency"/>
     
 
 

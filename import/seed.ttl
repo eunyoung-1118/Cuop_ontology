@@ -36,44 +36,106 @@ ex:JobFamily_HR
 ########################################
 ex:Skill_Python
   rdf:type ex:Skill ;
-  rdfs:label "Python" ;
-  ex:Skill.name "Python" .
+  rdfs:label "파이썬" ;
+  ex:Skill.name "파이썬" .
 
 ex:Skill_SQL
   rdf:type ex:Skill ;
   rdfs:label "SQL" ;
   ex:Skill.name "SQL" .
 
-ex:Skill_Leadership
+ex:Skill_Git
   rdf:type ex:Skill ;
-  rdfs:label "리더십" ;
-  ex:Skill.name "리더십" .
+  rdfs:label "Git" ;
+  ex:Skill.name "Git" .
 
-ex:Skill_Multitasking
+ex:Skill_Docker
   rdf:type ex:Skill ;
-  rdfs:label "멀티태스킹" ;
-  ex:Skill.name "멀티태스킹" .
+  rdfs:label "Docker" ;
+  ex:Skill.name "Docker" .
 
-ex:Skill_ConflictResolution
+ex:Skill_Debugging
   rdf:type ex:Skill ;
-  rdfs:label "갈등조정" ;
-  ex:Skill.name "갈등조정" .
+  rdfs:label "디버깅" ;
+  ex:Skill.name "디버깅" . 
 
-ex:Skill_Collaboration
+ex:Skill_Copywriting
   rdf:type ex:Skill ;
-  rdfs:label "협업" ;
-  ex:Skill.name "협업" .
+  rdfs:label "카피라이팅" ;
+  ex:Skill.name "카피라이팅" .
 
-ex:Skill_Communication
+ex:Skill_MetaAds
   rdf:type ex:Skill ;
+  rdfs:label "메타 광고 운영" ;
+  ex:Skill.name "메타 광고 운영" .
+
+ex:Skill_ABTesting
+  rdf:type ex:Skill ;
+  rdfs:label "A/B 테스트" ;
+  ex:Skill.name "A/B 테스트" .
+
+ex:Skill_Roadmapping
+  rdf:type ex:Skill ;
+  rdfs:label "로드맵 수립" ;
+  ex:Skill.name "로드맵 수립" .
+
+ex:Skill_UserInterview
+  rdf:type ex:Skill ;
+  rdfs:label "사용자 인터뷰" ;
+  ex:Skill.name "사용자 인터뷰" .
+
+ex:Skill_Figma
+  rdf:type ex:Skill ;
+  rdfs:label "Figma" ;
+  ex:Skill.name "Figma" .
+
+ex:Skill_UserResearch
+  rdf:type ex:Skill ;
+  rdfs:label "사용자 리서치" ;
+  ex:Skill.name "사용자 리서치" .
+
+ex:Skill_CompensationBenchmarking
+  rdf:type ex:Skill ;
+  rdfs:label "보상 벤치마킹" ;
+  ex:Skill.name "보상 벤치마킹" .
+
+ex:Skill_LaborLawBasics
+  rdf:type ex:Skill ;
+  rdfs:label "노동법 기본" ;
+  ex:Skill.name "노동법 기본" .
+
+########################################
+# Competency (역량)
+########################################
+ex:Competency_DataAnalysis
+  rdf:type ex:Competency ;
+  rdfs:label "데이터분석" ;
+  ex:Competency.name "데이터분석" .
+
+ex:Competency_Communication
+  rdf:type ex:Competency ;
   rdfs:label "커뮤니케이션" ;
-  ex:Skill.name "커뮤니케이션" .
+  ex:Competency.name "커뮤니케이션" .
 
-ex:Skill_PromptEngineering
-  rdf:type ex:Skill ;
-  rdfs:label "프롬프트 엔지니어링" ;
-  ex:Skill.name "프롬프트 엔지니어링" .
+ex:Competency_Collaboration
+  rdf:type ex:Competency ;
+  rdfs:label "협업" ;
+  ex:Competency.name "협업" .
 
+ex:Competency_ProblemSolving
+  rdf:type ex:Competency ;
+  rdfs:label "문제 해결" ;
+  ex:Competency.name "문제 해결" .
+
+ex:Competency_Planning
+  rdf:type ex:Competency ;
+  rdfs:label "기획 및 구조화" ;
+  ex:Competency.name "기획 및 구조화" .
+
+ex:Competency_DomainKnowledge
+  rdf:type ex:Competency ;
+  rdfs:label "도메인/정책 이해" ;
+  ex:Competency.name "도메인/정책 이해" .
 
 ########################################
 # Company (기업)
@@ -116,38 +178,54 @@ ex:WorkLocation_Daejeon
   rdfs:label "대전" ;
   ex:WorkLocation.name "대전" .
 
+
 ########################################
 # JobFamily -> needsSkill -> Skill
 ########################################
+
 # 개발자
 ex:JobFamily_Developer ex:needsSkill ex:Skill_Python .
-ex:JobFamily_Developer ex:needsSkill ex:Skill_Collaboration .
-ex:JobFamily_Developer ex:needsSkill ex:Skill_Communication .
-ex:JobFamily_Developer ex:needsSkill ex:Skill_Multitasking .
-ex:JobFamily_Developer ex:needsSkill ex:Skill_ConflictResolution .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_SQL .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Git .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Docker .
+ex:JobFamily_Developer ex:needsSkill ex:Skill_Debugging .
 
 # 마케팅
-ex:JobFamily_Marketing ex:needsSkill ex:Skill_Communication .
-ex:JobFamily_Marketing ex:needsSkill ex:Skill_Collaboration .
-ex:JobFamily_Marketing ex:needsSkill ex:Skill_Multitasking .
-ex:JobFamily_Marketing ex:needsSkill ex:Skill_Leadership .
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_Copywriting .
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_MetaAds .
+ex:JobFamily_Marketing ex:needsSkill ex:Skill_ABTesting .
 
 # 기획/PM
-ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Communication .
-ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Collaboration .
-ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Leadership .
-ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_ConflictResolution .
-ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Multitasking .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_Roadmapping .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_UserInterview .
+ex:JobFamily_PlanningPM ex:needsSkill ex:Skill_ABTesting .
 
 # 디자인
-ex:JobFamily_Design ex:needsSkill ex:Skill_Communication .
-ex:JobFamily_Design ex:needsSkill ex:Skill_Collaboration .
-ex:JobFamily_Design ex:needsSkill ex:Skill_Multitasking .
-ex:JobFamily_Design ex:needsSkill ex:Skill_ConflictResolution .
+ex:JobFamily_Design ex:needsSkill ex:Skill_Figma .
+ex:JobFamily_Design ex:needsSkill ex:Skill_UserResearch .
+ex:JobFamily_Design ex:needsSkill ex:Skill_UserInterview .
 
-# 인사
-ex:JobFamily_HR ex:needsSkill ex:Skill_Communication .
-ex:JobFamily_HR ex:needsSkill ex:Skill_Collaboration .
-ex:JobFamily_HR ex:needsSkill ex:Skill_Leadership .
-ex:JobFamily_HR ex:needsSkill ex:Skill_ConflictResolution .
-ex:JobFamily_HR ex:needsSkill ex:Skill_Multitasking .
+# 인사(HR)
+ex:JobFamily_HR ex:needsSkill ex:Skill_CompensationBenchmarking .
+ex:JobFamily_HR ex:needsSkill ex:Skill_LaborLawBasics .
+
+########################################
+# Skill -> indicatesCompetency -> Competency
+########################################
+
+ex:Skill_Python     ex:indicatesCompetency ex:Competency_DataAnalysis .
+ex:Skill_SQL        ex:indicatesCompetency ex:Competency_DataAnalysis .
+ex:Skill_Git        ex:indicatesCompetency ex:Competency_Collaboration .
+ex:Skill_Docker     ex:indicatesCompetency ex:Competency_ProblemSolving .
+ex:Skill_Docker     ex:indicatesCompetency ex:Competency_Collaboration .
+ex:Skill_Debugging  ex:indicatesCompetency ex:Competency_ProblemSolving .
+ex:Skill_Copywriting ex:indicatesCompetency ex:Competency_Communication .
+ex:Skill_MetaAds    ex:indicatesCompetency ex:Competency_DataAnalysis .
+ex:Skill_MetaAds    ex:indicatesCompetency ex:Competency_Planning .
+ex:Skill_ABTesting  ex:indicatesCompetency ex:Competency_DataAnalysis .
+ex:Skill_Roadmapping ex:indicatesCompetency ex:Competency_Planning .
+ex:Skill_UserInterview ex:indicatesCompetency ex:Competency_Communication .
+ex:Skill_Figma       ex:indicatesCompetency ex:Competency_Planning .
+ex:Skill_UserResearch  ex:indicatesCompetency ex:Competency_DataAnalysis .
+ex:Skill_CompensationBenchmarking ex:indicatesCompetency ex:Competency_DataAnalysis .
+ex:Skill_LaborLawBasics ex:indicatesCompetency ex:Competency_DomainKnowledge .
