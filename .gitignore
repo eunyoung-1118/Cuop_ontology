@@ -3,3 +3,7 @@ logs/
 *.log
 .DS_Store
 *.jar
+
+# intermediate OWL artifacts
+import/merged*.owl
+import/reasoned*.owl
