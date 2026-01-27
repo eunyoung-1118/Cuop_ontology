@@ -4,11 +4,16 @@
 
 ex:Company_C ex:posts ex:JobPosting2 .
 
-ex:requiresSkill owl:propertyChainAxiom ( ex:belongsToJobFamily ex:needsSkill ) .
+ex:hasCompetency owl:propertyChainAxiom ( ex:hasSkill ex:indicatesCompetency ) .
 
-ex:JobPosting2 ex:requiresSkill ex:Skill_Collaboration,
-        ex:Skill_Communication,
-        ex:Skill_ConflictResolution,
-        ex:Skill_Leadership,
-        ex:Skill_Multitasking .
+ex:requiresCompetency owl:propertyChainAxiom ( ex:requiresSkill ex:indicatesCompetency ) .
+
+ex:JobPosting2 ex:requiresCompetency ex:Competency_Communication,
+        ex:Competency_DataAnalysis,
+        ex:Competency_Planning ;
+    ex:requiresSkill ex:Skill_ABTesting,
+        ex:Skill_Roadmapping,
+        ex:Skill_UserInterview .
+
+ex:requiresSkill owl:propertyChainAxiom ( ex:belongsToJobFamily ex:needsSkill ) .
 

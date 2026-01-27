@@ -14,9 +14,7 @@ ex:Talent_resume5
   ex:Talent.name "박민수" ;
   ex:Talent.age "40"^^xsd:integer ;
   
-  ex:hasSkill ex:Skill_Python ;
-  ex:hasSkill ex:Skill_SQL ;
-  ex:hasSkill ex:Skill_Leadership ;
-  ex:hasSkill ex:Skill_ConflictResolution ;
+  ex:hasSkill ex:Skill_LaborLawBasics ;
+  ex:hasSkill ex:Skill_CompensationBenchmarking ;
 
   ex:prefersWorkLocation ex:WorkLocation_Seoul .

@@ -14,9 +14,9 @@ ex:Talent_resume3
   ex:Talent.name "이영희" ;
   ex:Talent.age "29"^^xsd:integer ;
 
-  ex:hasSkill ex:Skill_SQL ;
-  ex:hasSkill ex:Skill_PromptEngineering ;
-  ex:hasSkill ex:Skill_Communication ;
+  ex:hasSkill ex:Skill_UserInterview ;
+  ex:hasSkill ex:Skill_Figma ;
+  ex:hasSkill ex:Skill_Roadmapping ;
   
   ex:prefersWorkLocation ex:WorkLocation_Daejeon .
 

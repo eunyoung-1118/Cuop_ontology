@@ -15,7 +15,7 @@ ex:Talent_resume1
   ex:Talent.age "27"^^xsd:integer ;
 
   ex:hasSkill ex:Skill_Python ;
-  ex:hasSkill ex:Skill_SQL ;
-  ex:hasSkill ex:Skill_Collaboration ;
+  ex:hasSkill ex:Skill_Git ;
+  ex:hasSkill ex:Skill_Docker ;
 
   ex:prefersWorkLocation ex:WorkLocation_Seoul .

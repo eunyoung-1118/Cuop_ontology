@@ -14,10 +14,8 @@ ex:Talent_resume4
   ex:Talent.name "김민지" ;
   ex:Talent.age "33"^^xsd:integer ;
 
-  ex:hasSkill ex:Skill_Leadership ;
-  ex:hasSkill ex:Skill_ConflictResolution ;
-  ex:hasSkill ex:Skill_Collaboration ;
-  ex:hasSkill ex:Skill_Communication ;
+  ex:hasSkill ex:Skill_Figma ;
+  ex:hasSkill ex:Skill_UserResearch ;
   
   ex:prefersWorkLocation ex:WorkLocation_Incheon .
 

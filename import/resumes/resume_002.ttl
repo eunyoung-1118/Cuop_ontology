@@ -14,8 +14,8 @@ ex:Talent_resume2
   ex:Talent.name "김철수" ;
   ex:Talent.age "30"^^xsd:integer ;
 
-  ex:hasSkill ex:Skill_Python ;
-  ex:hasSkill ex:Skill_Communication ;
-  ex:hasSkill ex:Skill_Multitasking ;
+  ex:hasSkill ex:Skill_SQL ;
+  ex:hasSkill ex:Skill_ABTesting ;
+  ex:hasSkill ex:Skill_MetaAds ;
 
   ex:prefersWorkLocation ex:WorkLocation_Busan .
