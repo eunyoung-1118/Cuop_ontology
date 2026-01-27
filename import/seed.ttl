@@ -4,18 +4,6 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 ########################################
-# DatatypeProperty 선언
-########################################
-ex:JobFamily.name a owl:DatatypeProperty .
-ex:Skill.name a owl:DatatypeProperty .
-ex:Company.name a owl:DatatypeProperty .
-
-########################################
-# ObjectProperty 선언
-########################################
-ex:needsSkill a owl:ObjectProperty .
-
-########################################
 # JobFamily (직군)
 ########################################
 ex:JobFamily_Developer
@@ -33,7 +21,7 @@ ex:JobFamily_PlanningPM
   rdfs:label "기획/PM" ;
   ex:JobFamily.name "기획/PM" .
 
-  ex:JobFamily_Design
+ex:JobFamily_Design
   rdf:type ex:JobFamily ;
   rdfs:label "디자인" ;
   ex:JobFamily.name "디자인" .
@@ -105,6 +93,28 @@ ex:Company_C
   rdfs:label "C" ;
   ex:Company.name "C" .
 
+########################################
+# WorkLocation (근무지)
+########################################
+ex:WorkLocation_Seoul
+  rdf:type ex:CapitalAreaLocation ;
+  rdfs:label "서울" ;
+  ex:WorkLocation.name "서울" .
+
+ex:WorkLocation_Busan
+  rdf:type ex:NonCapitalAreaLocation ;
+  rdfs:label "부산" ;
+  ex:WorkLocation.name "부산" .
+
+ex:WorkLocation_Incheon
+  rdf:type ex:CapitalAreaLocation ;
+  rdfs:label "인천" ;
+  ex:WorkLocation.name "인천" .
+
+ex:WorkLocation_Daejeon
+  rdf:type ex:NonCapitalAreaLocation ;
+  rdfs:label "대전" ;
+  ex:WorkLocation.name "대전" .
 
 ########################################
 # JobFamily -> needsSkill -> Skill

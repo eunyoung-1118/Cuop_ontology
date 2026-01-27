@@ -12,6 +12,3 @@ ex:JobPosting1 ex:requiresSkill ex:Skill_Collaboration,
         ex:Skill_Multitasking,
         ex:Skill_Python .
 
-[] a owl:AllDisjointClasses ;
-    owl:members ( ex:Company ex:JobFamily ex:JobPosting ex:Skill ex:Talent ) .
-

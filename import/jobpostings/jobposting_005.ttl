@@ -3,13 +3,6 @@
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-# ObjectProperty 선언
-ex:postedBy a owl:ObjectProperty .
-ex:belongsToJobFamily a owl:ObjectProperty .
-
-# DataProperty 선언
-ex:JobPosting.description a owl:DatatypeProperty .
-
 ########################################
 # JobPosting (채용공고)
 ########################################
@@ -17,7 +10,9 @@ ex:JobPosting.description a owl:DatatypeProperty .
 ex:JobPosting5
   rdf:type ex:JobPosting ;
   rdfs:label "JobPosting5" ;
+  
   ex:JobPosting.description "인사 운영 및 조직 커뮤니케이션" ;
   ex:belongsToJobFamily ex:JobFamily_HR ;
-  ex:postedBy ex:Company_C .
+  ex:postedBy ex:Company_C ;
+  ex:hasWorkLocation ex:WorkLocation_Busan .
 

@@ -3,13 +3,6 @@
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-# ObjectProperty 선언
-ex:hasSkill a owl:ObjectProperty .
-
-# DataProperty 선언
-ex:Talent.name a owl:DatatypeProperty .
-ex:Talent.age a owl:DatatypeProperty .
-
 ########################################
 # Talent (인재)
 ########################################
@@ -17,9 +10,13 @@ ex:Talent.age a owl:DatatypeProperty .
 ex:Talent_resume5
   rdf:type ex:Talent ;
   rdfs:label "박민수" ;
+
   ex:Talent.name "박민수" ;
   ex:Talent.age "40"^^xsd:integer ;
+  
   ex:hasSkill ex:Skill_Python ;
   ex:hasSkill ex:Skill_SQL ;
   ex:hasSkill ex:Skill_Leadership ;
-  ex:hasSkill ex:Skill_ConflictResolution .
+  ex:hasSkill ex:Skill_ConflictResolution ;
+
+  ex:prefersWorkLocation ex:WorkLocation_Seoul .

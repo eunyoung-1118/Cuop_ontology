@@ -4,6 +4,3 @@
 
 ex:requiresSkill owl:propertyChainAxiom ( ex:belongsToJobFamily ex:needsSkill ) .
 
-[] a owl:AllDisjointClasses ;
-    owl:members ( ex:Company ex:JobFamily ex:JobPosting ex:Skill ex:Talent ) .
-

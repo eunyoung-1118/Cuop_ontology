@@ -49,12 +49,18 @@ my-neo4j-n10s/
 ```
 .\import\run_reasoning.ps1 -Type resume -Id #
 ```
+```
+.\import\run_reasoning.ps1 -Type resume -Id #, #, #
+```
 
 실행 후 ```.\import\inferences\resume_#_delta.ttl``` 파일이 생성된다.
 
 ### 3.2 JobPosting 입력 처리
 ```
 .\import\run_reasoning.ps1 -Type jobposting -Id #
+```
+```
+.\import\run_reasoning.ps1 -Type jobposting -Id #, #, #
 ```
 
 실행 후 ```.\import\inferences\jobposting_#_delta.ttl``` 파일이 생성된다.

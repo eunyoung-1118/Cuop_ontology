@@ -7,3 +7,6 @@ logs/
 # intermediate OWL artifacts
 import/merged*.owl
 import/reasoned*.owl
+
+# for debugging
+test/
