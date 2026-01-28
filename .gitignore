@@ -10,3 +10,6 @@ import/reasoned*.owl
 
 # for debugging
 test/
+
+# query output
+outputs/
