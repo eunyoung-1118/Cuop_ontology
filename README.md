@@ -18,6 +18,9 @@
 
 ```text
 my-neo4j-n10s/
+├─ README.md
+├─ CHANGELOG.md
+├─ run_pipeline.py
 ├─ docker-compose.yml
 ├─ robot.jar
 ├─ import/
@@ -36,6 +39,7 @@ my-neo4j-n10s/
 │     ├─ jobposting_002_delta.ttl
 │     ├─ resume_001_delta.ttl
 │     └─ resume_002_delta.ttl
+├─ docs/
 └─ data/
 ```
 
@@ -66,71 +70,46 @@ my-neo4j-n10s/
 실행 후 ```.\import\inferences\jobposting_#_delta.ttl``` 파일이 생성된다.
 
 ---
+## 4. Neo4j (n10s) Import (CLI 기반)
 
-## 4. Neo4j(n10s) Import (절대경로)
+Neo4j Browser에서 Cypher를 직접 실행하지 않고,  
+`run_pipeline.py`를 통해 터미널 명령어로 import를 수행한다.  
+모든 파일 경로는 **Neo4j 컨테이너 기준 절대경로**를 사용한다.
 
-### 4.1 Neo4j 초기화 (전체 삭제)
-```cypher
-MATCH (n)
-DETACH DELETE n;
+---
+
+### 4.1 Neo4j 초기화 (schema + seed)
+
+```
+python run_pipeline.py --init
 ```
 
-### 4.2 n10s graph config 초기화
-```cypher
-CALL n10s.graphconfig.drop();
+기존에 import 되어있는 그래프를 삭제한 뒤, n10s graph config 초기화, 스키마 owl 파일 import, 시드 ttl 파일 import를 진행한다.
+
+### 4.2 Resume / JobPosting instance + inferred delta import
+```
+python run_pipeline.py --resume #,#,#
 ```
 
-```cypher
-CALL n10s.graphconfig.init({
-handleVocabUris: "SHORTEN",
-handleMultival: "ARRAY"
-});
+`/resumes/resume_#.ttl`과 `/inferences/resume_#_delta.ttl`을 import 한다.
+
+
+```
+python run_pipeline.py --job #,#,#
+```
+`/jobpostings/jobposting_#.ttl`과 `/inferences/jobposting_#_delta.ttl`을 import 한다.
+
+### 4.3 인재 추천 쿼리 실행
+```
+python run_pipeline.py --query --topk 10
 ```
 
-### 4.3 스키마 import
-```cypher
-CALL n10s.rdf.import.fetch(
-"file:///var/lib/neo4j/import/sample.owl",
-"RDF/XML"
-);
-```
+jobposting별 top-k 인재 추천 결과를 JSON으로 저장
 
-### 4.4 seed import
-```cypher
-CALL n10s.rdf.import.fetch(
-"file:///var/lib/neo4j/import/seed.ttl",
-"Turtle"
-);
-```
+> [!TIP]
+> ### 4.2와 4.3 한번에 실행
+> Resume / JobPosting import와 인재 추천 쿼리를 한 번에 실행할 수 있다.
 
-### 4.5 instance import (resume_#, jobposting_#)
-```cypher
-CALL n10s.rdf.import.fetch(
-  "file:///var/lib/neo4j/import/resumes/resume_#.ttl",
-  "Turtle"
-);
-```
-
-```cypher
-CALL n10s.rdf.import.fetch(
-  "file:///var/lib/neo4j/import/jobpostings/jobposting_#.ttl",
-  "Turtle"
-);
-```
-
-### 4.6 inferred delta import
-추론된 부분들만 증분 업데이트가 가능하다.
-
-```cypher
-CALL n10s.rdf.import.fetch(
-"file:///var/lib/neo4j/import/inferences/resume_#_delta.ttl",
-"Turtle"
-);
-```
-
-```cypher
-CALL n10s.rdf.import.fetch(
-"file:///var/lib/neo4j/import/inferences/jobposting_#_delta.ttl",
-"Turtle"
-);
-```
+>```
+>python run_pipeline.py --resume #,#,# --job #,#,# --query --topk 10
+>```
